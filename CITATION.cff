@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "nicolian-theory-lean: Lean 4 formalization of base-b irreducibles, modular residue operators, and arithmetic dynamics"
+message: "If you use these formal definitions, theorem statements, or Lean 4 proofs, please cite this repository and the companion manuscripts."
+type: software
+authors:
+  - family-names: "León Parra"
+    given-names: "Nicolás"
+    email: "leonparranicolas@gmail.com"
+    orcid: "https://orcid.org/0009-0004-0498-426X"
+repository-code: "https://github.com/Nicolas11Leon/nicolian-theory-lean"
+license: "MIT"
+version: "0.1.0"
+date-released: "2026-12-22"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24693622"
+    description: "Companion ceexp software and research suite (Concept DOI)"
+  - type: url
+    value: "https://github.com/Nicolas11Leon/copeland-erdos-expansions"
+    description: "Companion Python/Rust exact arithmetic engine and 25 manuscripts"
+keywords:
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "number theory"
+  - "base-b irreducibles"
+  - "unit-fraction expansions"
+  - "Teichmuller lifts"
+  - "Euler bricks"

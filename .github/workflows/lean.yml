@@ -1,0 +1,36 @@
+name: Lean 4 Build & Axiom Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Static purity check (no sorry / axiom / native_decide)
+        run: python3 scripts/check_purity.py
+
+      - name: Build Lean 4 project with Mathlib cache
+        uses: leanprover/lean-action@v1.8.0
+        with:
+          auto-config: "false"
+          build: "true"
+          test: "false"
+          lint: "false"
+          use-mathlib-cache: "true"
+
+      - name: Audit kernel axioms on every proved theorem
+        run: |
+          lake env lean Nicolian/AxiomAudit.lean | tee /tmp/axiom_audit.log
+          python3 scripts/check_purity.py --audit-log /tmp/axiom_audit.log

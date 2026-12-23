@@ -1,0 +1,18 @@
+name = "nicolian-theory-lean"
+version = "0.1.0"
+keywords = ["math", "number-theory", "lean4"]
+defaultTargets = ["Nicolian"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Nicolian"
