@@ -7,7 +7,7 @@
 
 Machine-checked **Lean 4 / Mathlib** formalization of proved theorems from the companion research suite in [`copeland-erdos-expansions`](https://github.com/Nicolas11Leon/copeland-erdos-expansions) (`ceexp`), by **Nicolás León Parra**.
 
-> **Project status:** Foundation established and kernel-verified in CI (**6 foundational theorems proved**, zero `sorry`, standard Lean axioms only). Full Wave 1–4 formalization is scheduled to begin locally right after `ceexp v4.2.0` closes.
+> **Project status:** **20 theorems proved and kernel-audited in CI** (**8/8 Wave 1** + **12/12 Wave 2**, zero `sorry`, standard Lean axioms only). Full formalization of the remaining deep analytic and 25-paper backlog continues post-`ceexp v4.2.0`.
 
 ---
 
@@ -29,8 +29,8 @@ To make independent verification effortless for mathematicians:
 
 | Wave | Scope (all 25 papers `P1`–`P25` covered) | Status |
 | :--- | :--- | :--- |
-| **Core (Live)** | Sub-unit & super-unit divisor-interval equivalences (P22–P23), lower cutoff $b^{k-1} \le m$ (P22), Gaussian norm law & infinite base-10 unit-circle orbit $S^1(\mathbb{Z}[1/10])$, $\mathbb{R}^{2,1}$ Pythagorean Euler brick face-diagonal identity (P20 T5.1) | **6/6 proved & audited in CI** |
-| **Wave 1** | **P22, P23, P24** (`LP26v`–`LP26x`) + $S^1(\mathbb{Z}[1/b])$: Prime-Base Collapse, Sharp Upper Wall $W_k(b)$, $p_1$-scaling certificates, $b = 273$ separation, rank dichotomy | Queued (post-`ceexp v4.2.0`) |
+| **Wave 1 (Live)** | **8/8 proved**: Sub-unit & super-unit divisor-interval equivalences (P22–P23), lower cutoff $b^{k-1} \le m$ (P22), prime-base prime preservation (P22), super-unit prime universality (P23), Gaussian norm law & infinite base-10 unit-circle orbit $S^1(\mathbb{Z}[1/10])$, $\mathbb{R}^{2,1}$ Pythagorean Euler brick face-diagonal identity (P20 T5.1) | **8/8 proved & audited in CI** |
+| **Wave 2 (Live)** | **12/12 proved**: Perfect-power annihilation ($e \mid k$), arithmetic-derivative barrier family $p^p \in D_{p+1}^{(p)}$, near-unit survival & killed-prefix divisibility engine ($T_k^{(b)}$ exponent `1`), universal 3D ribbon law $b^{2c} \equiv 1 \pmod m$, $f_b$ strict descent & $S_b(n) = n + f_b(n)$ prime expulsion / valuation preservation, Penney-Gaussian Dark Disk in $\mathbb{Z}[i]$, and exact Mordell equivalences ($E_d \leftrightarrow E_{-d}$, Period-6 $E_z \leftrightarrow E_{8iz}$, collapse $E_{ci} \leftrightarrow E_{8c}$) | **12/12 proved & audited in CI** |
 | **Wave 2** | **P4, P7, P8, P12, P19, P25** (`LP26d`, `LP26g`, `LP26h`, `LP26l`, `LP26s`, `LP26y`) + Mordell Period-6 law: LTE Teichmüller extraction, reciprocal $g_2(pq) = 0$ congruences, HCN Carmichael law, $S_{\tau_2^{(b)}}$ transcendence | Planned |
 | **Wave 3** | **P1, P2, P3, P5, P16, P18** (`LP26`–`LP26c`, `LP26e`, `LP26p`, `LP26r`): $\tau_r$ Double-Primorial Theorem, Lüroth trap, Pierce–Engel perturbation laws, interval certification soundness, coalescence | Planned |
 | **Wave 4** | **P6, P9, P10, P11, P13, P14, P15, P17, P20, P21** (`LP26f`, `LP26i`–`LP26k`, `LP26m`–`LP26o`, `LP26q`, `LP26t`, `LP26u`): Richaud–Degert, sigma–delta, LCM extinction, multiplicative Fibonacci, root chains, Borwein/$\mathbb{F}_2$ corners, radical embeddings, zero-padding, sphere packings, Möbius scaling | Planned |

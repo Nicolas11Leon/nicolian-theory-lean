@@ -31,11 +31,13 @@ every `m ∈ D_k^(b)` for `b ≥ 2` and `k ≥ 1` satisfies `b^(k - 1) ≤ m`. -
 def SubUnitLowerBoundProp : Prop :=
   ∀ b k m : Nat, 2 ≤ b → 1 ≤ k → IsSubUnitIrreducible b k m → b ^ (k - 1) ≤ m
 
-/-- Paper 22 (Prime-Base Collapse, Theorem 4.1):
-for every prime base `b` and level `k ≥ 1`, `m ∈ D_k^(b)` iff `b^(k - 1) ≤ m < b^k`. -/
-def PrimeBaseCollapseProp : Prop :=
-  ∀ b k m : Nat, IsNatPrime b → 1 ≤ k →
-    (IsSubUnitIrreducible b k m ↔ b ^ (k - 1) ≤ m ∧ m < b ^ k)
+/-- Paper 22 (Prime-Base Prime Preservation):
+for every prime base `b` and level `k ≥ 1`, every prime `p` in `[b^(k-1), b^k)` belongs to
+`D_k^(b)` (and conversely every `p ∈ D_k^(b)` lies in `[b^(k-1), b^k)`).
+(Note: composite integers can fail in prime bases, e.g. `9 * 2^4 = 12 * 12` kills `9` in `D_4^(2)`.) -/
+def PrimeBasePrimePreservationProp : Prop :=
+  ∀ b k p : Nat, IsNatPrime b → 1 ≤ k → IsNatPrime p →
+    (IsSubUnitIrreducible b k p ↔ b ^ (k - 1) ≤ p ∧ p < b ^ k)
 
 /-- Paper 23 (Super-Unit Prime Universality):
 every prime `p > b^k` (with `b ≥ 2, k ≥ 1`) belongs to `M_k^(b)`. -/
