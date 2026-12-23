@@ -1,4 +1,4 @@
-name = "nicolian-theory-lean"
+name = "nicolian"
 version = "0.1.0"
 keywords = ["math", "number-theory", "lean4"]
 defaultTargets = ["Nicolian"]
