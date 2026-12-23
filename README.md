@@ -27,15 +27,15 @@ To make independent verification effortless for mathematicians:
 
 ## Current Formalization Scope
 
-| Wave | Scope | Status |
+| Wave | Scope (all 25 papers `P1`–`P25` covered) | Status |
 | :--- | :--- | :--- |
 | **Core (Live)** | Sub-unit & super-unit divisor-interval equivalences (P22–P23), lower cutoff $b^{k-1} \le m$ (P22), Gaussian norm law & infinite base-10 unit-circle orbit $S^1(\mathbb{Z}[1/10])$, $\mathbb{R}^{2,1}$ Pythagorean Euler brick face-diagonal identity (P20 T5.1) | **6/6 proved & audited in CI** |
-| **Wave 1** | Papers 22, 23, 24 (`LP26v`–`LP26x`): Prime-Base Collapse, Sharp Upper Wall $W_k(b)$, $p_1$-scaling certificates, $b = 273$ separation, $S^1(\mathbb{Z}[1/b])$ rank dichotomy | Queued (post-`ceexp v4.2.0`) |
-| **Wave 2** | Papers 4, 7, 8, 12, 19, 25: LTE Teichmüller extraction, reciprocal $g_2(pq) = 0$ congruences, HCN Carmichael law, $S_{\tau_2^{(b)}}$ transcendence | Planned |
-| **Wave 3** | Papers 1–3, 16, 18: $\tau_r$ Double-Primorial Theorem, Lüroth trap, Pierce–Engel perturbation laws, coalescence | Planned |
-| **Wave 4** | Papers 6, 9–11, 13–15, 17, 20, 21: Apollonian/Soddy modular laws, Möbius scaling, remaining algebraic results | Planned |
+| **Wave 1** | **P22, P23, P24** (`LP26v`–`LP26x`) + $S^1(\mathbb{Z}[1/b])$: Prime-Base Collapse, Sharp Upper Wall $W_k(b)$, $p_1$-scaling certificates, $b = 273$ separation, rank dichotomy | Queued (post-`ceexp v4.2.0`) |
+| **Wave 2** | **P4, P7, P8, P12, P19, P25** (`LP26d`, `LP26g`, `LP26h`, `LP26l`, `LP26s`, `LP26y`) + Mordell Period-6 law: LTE Teichmüller extraction, reciprocal $g_2(pq) = 0$ congruences, HCN Carmichael law, $S_{\tau_2^{(b)}}$ transcendence | Planned |
+| **Wave 3** | **P1, P2, P3, P5, P16, P18** (`LP26`–`LP26c`, `LP26e`, `LP26p`, `LP26r`): $\tau_r$ Double-Primorial Theorem, Lüroth trap, Pierce–Engel perturbation laws, interval certification soundness, coalescence | Planned |
+| **Wave 4** | **P6, P9, P10, P11, P13, P14, P15, P17, P20, P21** (`LP26f`, `LP26i`–`LP26k`, `LP26m`–`LP26o`, `LP26q`, `LP26t`, `LP26u`): Richaud–Degert, sigma–delta, LCM extinction, multiplicative Fibonacci, root chains, Borwein/$\mathbb{F}_2$ corners, radical embeddings, zero-padding, sphere packings, Möbius scaling | Planned |
 
-Full paper-by-paper mapping with verified Zenodo Concept DOIs: [`docs/ROADMAP.md`](docs/ROADMAP.md).
+Full **25-paper** catalog (`P1` through `P25`) with exact target Lean modules and verified Zenodo DOIs: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ---
 

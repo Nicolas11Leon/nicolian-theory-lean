@@ -1,64 +1,46 @@
-# Formalization Roadmap (Waves 1–4)
+# Formalization Roadmap — Complete 25-Paper Catalog (Waves 1–4)
 
-This roadmap organizes the formalization of the proved theorems from the 25 companion manuscripts of [`copeland-erdos-expansions`](https://github.com/Nicolas11Leon/copeland-erdos-expansions) into four sequential waves ordered by Mathlib readiness and mathematical leverage.
+Every single manuscript from **Paper 1 (`LP26`) through Paper 25 (`LP26y`)** of [`copeland-erdos-expansions`](https://github.com/Nicolas11Leon/copeland-erdos-expansions) — plus the companion unit-circle and Mordell-curve extensions — is registered here for Lean 4 / Mathlib formalization.
 
-**Execution cadence:** Local Mathlib formalization begins immediately after `ceexp v4.2.0` closes. Empirical diagnostics tagged `[emp]` remain in the deterministic Python/Rust verifiers (`verify_paper*.py`) and are explicitly out of scope for Lean.
-
----
-
-## Wave 1 — Core Base-$b$ Irreducibles & Localized Unit Circle (Highest Priority)
-
-Target manuscripts and verified Zenodo Concept DOIs:
-- **Paper 22 (`LP26v`)** — *Prime-Purity Windows in Bounded-Precision Base-$b$ Irreducibles* · DOI [`10.5281/zenodo.25462441`](https://doi.org/10.5281/zenodo.25462441)
-- **Paper 23 (`LP26w`)** — *Graded Base-$b$ Irreducibles Across the Unit Mirror* · DOI [`10.5281/zenodo.25511094`](https://doi.org/10.5281/zenodo.25511094)
-- **Paper 24 (`LP26x`)** — *Bilateral Near-Unit Barriers, Hereditary Truncatable Trees, Cantor Primorial Exhaustion, and Bounded-Factorization Antiprimes* · DOI [`10.5281/zenodo.25511098`](https://doi.org/10.5281/zenodo.25511098)
-- **Unit Circle $S^1(\mathbb{Z}[1/b])$** — Base-$b$ terminating rational points on $x^2 + y^2 = 1$
-
-Planned modules (`Nicolian/Wave1/`):
-1. `DivisorCriteria.lean` — Sub-unit and super-unit divisor-interval equivalences (**already proved** in `Wave1Core.lean`), plus $b$-smooth successor/predecessor laws.
-2. `PrimeBaseCollapse.lean` — $D_k^{(b)} = U_k^{(b)} \iff b$ prime (Paper 22 Theorem 4.1) and super-unit prime universality (Paper 23).
-3. `UpperWall.lean` — Sharp Universal Upper Wall $W_k(b) = \max_i p_i / \prod_{j < i} p_j^{k e_j}$ (Paper 23 Theorem 2.1).
-4. `ScalingWindow.lean` — $p_1$-scaling-window certification of $(\theta^*(b), \Theta^*(b))$ (Paper 23 Proposition 4.3), prime-power branch identities (Papers 22–23 Theorems 4.6), and explicit prime-vs-coprime separation at $b = 273 = 3 \cdot 7 \cdot 13$ (Paper 24).
-5. `HereditaryTrees.lean` — Prefix-truncatable tree closure $T_k^{(b)}$ and primorial barrier bounds (Paper 24).
-6. `UnitCircleGroup.lean` — Rank dichotomy $S^1(\mathbb{Z}[1/b]) \simeq \mu_4 \times \mathbb{Z}^{\omega_{1 \bmod 4}(b)}$ (norm preservation & base-10 orbit **already proved** in `Wave1Core.lean`).
+**Why ordered by waves instead of `P1` → `P25`:** Wave 1 starts with the most self-contained algebraic and number-theoretic theorems (where Mathlib `v4.37.1` already supplies nearly all prerequisites) so verified modules accumulate quickly, and then advances systematically until **all 25 papers** are covered. Empirical diagnostics tagged `[emp]` remain in the deterministic Python/Rust verifiers (`verify_paper*.py`) and are explicitly distinguished from proved theorems.
 
 ---
 
-## Wave 2 — Modular Residue Operators, Teichmüller Lifts & Semiprime Zeros
+## Complete 25-Paper Master Formalization Table
 
-Target manuscripts:
-- **Paper 4 (`LP26d`)** · DOI [`10.5281/zenodo.25387827`](https://doi.org/10.5281/zenodo.25387827)
-- **Paper 7 (`LP26g`)** · DOI [`10.5281/zenodo.25388300`](https://doi.org/10.5281/zenodo.25388300)
-- **Paper 8 (`LP26h`)** · DOI [`10.5281/zenodo.25388623`](https://doi.org/10.5281/zenodo.25388623)
-- **Paper 12 (`LP26l`)** · DOI [`10.5281/zenodo.25389812`](https://doi.org/10.5281/zenodo.25389812)
-- **Paper 19 (`LP26s`)** · DOI [`10.5281/zenodo.25389840`](https://doi.org/10.5281/zenodo.25389840)
-- **Paper 25 (`LP26y`)** · DOI [`10.5281/zenodo.25511101`](https://doi.org/10.5281/zenodo.25511101)
-
-Planned theorems:
-- Exact LTE valuation $v_p(b^{p^r} - \omega_p(b)) = v_p(b^{p-1} - 1) + r$ and Teichmüller digit extraction $g_b(p^r) = d_{r-1} p^{r-1}$ (Paper 8).
-- Reciprocal congruence law $g_2(pq) = 0 \iff \operatorname{ord}_p(2) \mid (q - 2) \wedge \operatorname{ord}_q(2) \mid (p - 2)$ and triple modular obstruction (Paper 19).
-- Fermat diagonal trap $d_{p,p} = 0$, CRT law $b^{pq} \equiv b^p \pmod{pq}$, Carmichael modular inverse law on HCN, and Liouville transcendence of $S_{\tau_2^{(b)}}$ via Roth/Liouville approximation (Paper 25).
+| Paper | Key | Title | Zenodo DOI / Source | Wave | Target Lean Module(s) | Core Theorems to Formalize |
+| :--- | :--- | :--- | :--- | :---: | :--- | :--- |
+| **P1** | `LP26` | *Engel and Pierce expansions of concatenation-normal constants* | [repo](https://github.com/Nicolas11Leon/copeland-erdos-expansions) / [OEIS A403095](https://oeis.org/A403095) | Wave 3 | `Nicolian/Wave3/Perturbations.lean` | Pierce stability-and-jump theorem; Engel left-perturbation run-length theorem |
+| **P2** | `LP26b` | *Formal Laurent dichotomies, Lüroth perturbations, and $m$-bonacci remainder chains* | [repo](https://github.com/Nicolas11Leon/copeland-erdos-expansions) | Wave 3 | `Nicolian/Wave3/FormalLaurent.lean` | Formal $\mathbb{Q}((t))$ jump/run dichotomy; $m$-bonacci minimal period & order-2 sharp thresholds |
+| **P3** | `LP26c` | *Doubly-exponential Lüroth traps, Pierce reflection, formal Laurent duality, and divisor-spectrum menu densities* | [`10.5281/zenodo.25389788`](https://doi.org/10.5281/zenodo.25389788) | Wave 3 | `Nicolian/Wave3/LurothTrap.lean` | Invariant manifold $T_L^3(y(u)) = y(2u^2 - 1)$; $2$-adic no-late-entry obstruction; $t \mapsto it$ duality |
+| **P4** | `LP26d` | *Residues, Resonances, and $\mathcal{P}_b$-adic Extinction: Arithmetic Dynamics of the Concatenation-Residue Operator* | [`10.5281/zenodo.25387827`](https://doi.org/10.5281/zenodo.25387827) | Wave 2 | `Nicolian/Wave2/ModularResidue.lean` | Fundamental residue laws of $f_b(n) = b^n \bmod n$, prime extinction & resonance congruences |
+| **P5** | `LP26e` | *ceexp: Interval-certified unit-fraction expansions and formal Laurent branching in Python* (JOSS software paper) | [`10.5281/zenodo.24693622`](https://doi.org/10.5281/zenodo.24693622) | Wave 3 | `Nicolian/Wave3/IntervalCert.lean` | Soundness of outward-rounded rational interval certification for Engel, Pierce, Lüroth, and CF |
+| **P6** | `LP26f` | *Prime-Square-Root Rationalizations, Richaud–Degert Collapse Laws, and Multi-Sequence Remainder Chains* | [`10.5281/zenodo.25389849`](https://doi.org/10.5281/zenodo.25389849) | Wave 4 | `Nicolian/Wave4/RichaudDegert.lean` | Richaud–Degert quadratic CF collapse identities & exact square-root rationalization formulas |
+| **P7** | `LP26g` | *Inverse, Higher-Order, Fractional, and Vectorial Modular Residue Operators* | [`10.5281/zenodo.25388300`](https://doi.org/10.5281/zenodo.25388300) | Wave 2 | `Nicolian/Wave2/HigherModular.lean` | Algebraic laws of inverse, higher-order, fractional, and vectorial modular residue operators |
+| **P8** | `LP26h` | *Möbius–Teichmüller Anti-Sequences of Modular Residue Operators: Exact $p$-adic Digit Extraction, Wieferich Criteria, and Dirichlet–Cesàro Laws* | [`10.5281/zenodo.25388623`](https://doi.org/10.5281/zenodo.25388623) | Wave 2 | `Nicolian/Wave2/Teichmuller.lean` | LTE valuation $v_p(b^{p^r} - \omega_p(b)) = v_p(b^{p-1} - 1) + r$; exact extraction $g_b(p^r) = d_{r-1} p^{r-1}$; boundary laws at $p = 2, p \mid b$ |
+| **P9** | `LP26i` | *Retrospective Sigma–Delta Duality, Class-I Hyperuniformity of Root Carry Chains, and Zeta-Locked $d$-th Root Polygonal Stars* | [`10.5281/zenodo.25399915`](https://doi.org/10.5281/zenodo.25399915) | Wave 4 | `Nicolian/Wave4/SigmaDelta.lean` | Exact retrospective sigma–delta algebraic duality & discrete carry-chain conservation laws |
+| **P10** | `LP26j` | *Universal Modulo-$2^k$ Expansions of $k$-Almost Prime Concatenation Constants and Non-Monotonic LCM Extinction* | [`10.5281/zenodo.25389802`](https://doi.org/10.5281/zenodo.25389802) | Wave 4 | `Nicolian/Wave4/Mod2kExtinction.lean` | Modulo-$2^k$ invariance and non-monotonic LCM extinction theorems |
+| **P11** | `LP26k` | *Transcendence, Irrationality Measures, and Giant Partial Quotients of Multiplicative Fibonacci Concatenations* | [`10.5281/zenodo.25399919`](https://doi.org/10.5281/zenodo.25399919) | Wave 4 | `Nicolian/Wave4/MultFibonacci.lean` | Diophantine approximation bounds & transcendence criteria for multiplicative Fibonacci concatenations |
+| **P12** | `LP26l` | *Prime-Power Residue Invariance, Vandermonde Conservation Laws, and One-Dimensional Matrix Fermat Quotients* | [`10.5281/zenodo.25389812`](https://doi.org/10.5281/zenodo.25389812) | Wave 2 | `Nicolian/Wave2/MatrixFermat.lean` | Prime-power residue invariance, Vandermonde conservation laws & rank-1 matrix Fermat quotients |
+| **P13** | `LP26m` | *Carry Phase-Locking in Consecutive Prime-Product Root Chains and Square-Freezing Dichotomies on Powerful and Achilles Numbers* | [`10.5281/zenodo.25389880`](https://doi.org/10.5281/zenodo.25389880) | Wave 4 | `Nicolian/Wave4/RootChains.lean` | Exact square-freezing dichotomies on powerful and Achilles numbers |
+| **P14** | `LP26n` | *Polytope Volumes of $\mathbb{F}_2$-Subspace Corner Laws, Exact Arithmetic Borwein Integrals, Geometric Anti-Randomness Invariants, and Eternal Polygon Phase-Locking* | [`10.5281/zenodo.25389885`](https://doi.org/10.5281/zenodo.25389885) | Wave 4 | `Nicolian/Wave4/F2CornerLaws.lean` | $\mathbb{F}_2$-subspace corner-law volume identities & algebraic Borwein-sum collapse laws |
+| **P15** | `LP26o` | *Carry-Free Radical Embeddings into the Copeland–Erdős Scale: Arithmetic Cantor Sets, Prime-Ratio Transcendence, and Spectral Hyperuniformity* | [`10.5281/zenodo.25389818`](https://doi.org/10.5281/zenodo.25389818) | Wave 4 | `Nicolian/Wave4/RadicalEmbeddings.lean` | Carry-free injectivity of radical embeddings & arithmetic Cantor-set digit exclusions |
+| **P16** | `LP26p` | *Highly $r$-Almost-Prime-Divisible Numbers ($\tau_r$-Records), Decimal-Ring Arithmetic in $\mathbb{Z}[1/b]$, and Root Carry-Locking Phase Transitions* | [`10.5281/zenodo.25399920`](https://doi.org/10.5281/zenodo.25399920) | Wave 3 | `Nicolian/Wave3/TauRRecords.lean` | $(r+1)$-free exponent rigidity; Double-Primorial Theorem $n = p_k\# \cdot p_m\#$ for $\tau_2$-records |
+| **P17** | `LP26q` | *Positional Zero-Padding Operators, Exact Multiplicative Engel Cascades, Diophantine Liouville Transitions, and Modular Power-Residue Thermometry* | [`10.5281/zenodo.25402140`](https://doi.org/10.5281/zenodo.25402140) | Wave 4 | `Nicolian/Wave4/ZeroPadding.lean` | Exact multiplicative Engel cascades under positional zero-padding & Liouville transition criteria |
+| **P18** | `LP26r` | *Bounded-Precision Decimal Irreducibles $D_k^{(b)}$, Exact Semiprime Survival Dichotomies, and Algebraic Coalescence of Copeland–Erdős Expansions* | [`10.5281/zenodo.25402144`](https://doi.org/10.5281/zenodo.25402144) | Wave 3 | `Nicolian/Wave3/Coalescence.lean` | Exact $rq$ survival dichotomy; infinite coalescence vs. finite pseudo-coalescence ($b \equiv 4 \pmod 6$) |
+| **P19** | `LP26s` | *Reciprocal Semiprime Zeros of the Möbius–Teichmüller Anti-Sequence $g_b(pq) = 0$, Triple Modular Obstructions, and Mersenne-Factorization Parametrization* | [`10.5281/zenodo.25389840`](https://doi.org/10.5281/zenodo.25389840) | Wave 2 | `Nicolian/Wave2/SemiprimeZeros.lean` | Reciprocal congruence criterion $g_2(pq) = 0 \iff \operatorname{ord}_p(2) \mid (q-2) \wedge \operatorname{ord}_q(2) \mid (p-2)$; triple modular obstruction |
+| **P20** | `LP26t` | *Arithmetic Dynamics of Integral Sphere Packings: Modular Extinction Filters, Eisenstein Collapse, and Continued-Fraction Seismographs* | [`10.5281/zenodo.25389865`](https://doi.org/10.5281/zenodo.25389865) | Wave 4 *(T5.1 live)* | `Nicolian/Wave4/SpherePackings.lean` | Mod-$24$ Apollonian invariant; single-plane Soddy Eisenstein collapse; $\mathbb{R}^{2,1}$ Euler brick identity (**face diagonals proved** in `Wave1Core.lean`) + Fermat–Euler descent |
+| **P21** | `LP26u` | *Diophantine Rigidity of Super-Exponential Power-Tower Sums, Exact Determinant-$b$ Möbius Scaling in Padded Continued Fractions, and Zero-Run Amplification* | [`10.5281/zenodo.25389923`](https://doi.org/10.5281/zenodo.25389923) | Wave 4 | `Nicolian/Wave4/MobiusScaling.lean` | Determinant-$b$ Möbius scaling identity $b M_{01} - M_1$; super-exponential power-tower Liouville transcendence |
+| **P22** | `LP26v` | *Prime-Purity Windows in Bounded-Precision Base-$b$ Irreducibles: Fermat-Prime Frontiers, Macroscopic Phase Transitions, Prime-Base Collapse, and $r$-Ary Shattering* | [`10.5281/zenodo.25462441`](https://doi.org/10.5281/zenodo.25462441) | Wave 1 *(core live)* | `Nicolian/Wave1/SubUnitIrreducibles.lean` | Divisor-interval criterion & lower bound (**proved**); Prime-Base Collapse $D_k^{(b)} = U_k^{(b)}$; prime-power branch formula |
+| **P23** | `LP26w` | *Graded Base-$b$ Irreducibles Across the Unit Mirror: Mersenne-Prime Frontiers, Dual Prime-Purity Invariants, Sharp Upper Walls, Asymmetric $r$-Ary Shattering, and Prime-Zeta Transfer* | [`10.5281/zenodo.25511094`](https://doi.org/10.5281/zenodo.25511094) | Wave 1 *(core live)* | `Nicolian/Wave1/SuperUnitMirror.lean` | Super-unit divisor criterion (**proved**); Sharp Upper Wall $W_k(b)$ (T2.1); $p_1$-scaling certificates (Prop. 4.3); upper-branch formula |
+| **P24** | `LP26x` | *Bilateral Near-Unit Barriers, Hereditary Truncatable Trees, Cantor Primorial Exhaustion, and Bounded-Factorization Antiprimes* | [`10.5281/zenodo.25511098`](https://doi.org/10.5281/zenodo.25511098) | Wave 1 | `Nicolian/Wave1/HereditaryTrees.lean` | Bilateral barriers; prefix-hereditary trees $T_k^{(b)}$; prime-vs-coprime separation at $b = 273$; eventual equality $\theta_j(b) = \theta^*(b)$ |
+| **P25** | `LP26y` | *Universal Liouville Transcendence of Localized Semi-Antiprime Power-Tower Sums, Exact $q_1$-Adic Mersenne Peaks, and Carmichael Modular Inverse Laws on HCN* | [`10.5281/zenodo.25511101`](https://doi.org/10.5281/zenodo.25511101) | Wave 2 | `Nicolian/Wave2/LiouvilleHCN.lean` | Fermat diagonal trap $d_{p,p} = 0$; CRT law $b^{pq} \equiv b^p \pmod{pq}$; Carmichael inverse law on HCN; Liouville transcendence of $S_{\tau_2^{(b)}}$ |
 
 ---
 
-## Wave 3 — $\tau_r$-Records, Unit-Fraction Perturbations & Formal Laurent Traps
+## Companion Extensions (Post-P25 Research Queue)
 
-Target manuscripts:
-- **Papers 1–3 (`LP26`, `LP26b`, `LP26c`)** · Software/Paper 1 DOI [`10.5281/zenodo.24693622`](https://doi.org/10.5281/zenodo.24693622), Paper 3 DOI [`10.5281/zenodo.25389788`](https://doi.org/10.5281/zenodo.25389788)
-- **Paper 16 (`LP26p`)** · DOI [`10.5281/zenodo.25399920`](https://doi.org/10.5281/zenodo.25399920)
-- **Paper 18 (`LP26r`)** · DOI [`10.5281/zenodo.25402144`](https://doi.org/10.5281/zenodo.25402144)
-
-Planned theorems:
-- $(r+1)$-free exponent rigidity for $\tau_r$-records and Double-Primorial Theorem $n = p_k\# \cdot p_m\#$ for $r = 2$ (Paper 16).
-- Doubly-exponential Lüroth trap invariant manifold $T_L^3(y(u)) = y(2u^2 - 1)$ and $2$-adic no-late-entry obstruction (Paper 3).
-- Dual three-regime Pierce–Engel perturbation laws and formal Laurent jump/run dichotomy (Papers 1–2).
-- Exact infinite coalescence vs. finite pseudo-coalescence ($b \equiv 4 \pmod 6$) (Paper 18).
-
----
-
-## Wave 4 — Arithmetic Sphere Packings, Scaling Laws & Remaining Manuscripts
-
-Target manuscripts:
-- **Paper 20 (`LP26t`)** · DOI [`10.5281/zenodo.25389865`](https://doi.org/10.5281/zenodo.25389865) — Mod-$24$ odd-power extinction in Apollonian 2D, single-plane Eisenstein collapse in Soddy 3D, and Fermat–Euler descent for $\mathbb{R}^{2,1}$ Euler bricks (face-diagonal identity **already proved** in `Wave1Core.lean`).
-- **Paper 21 (`LP26u`)** · DOI [`10.5281/zenodo.25389923`](https://doi.org/10.5281/zenodo.25389923) — Determinant-$b$ Möbius scaling law $b M_{01} - M_1$ and super-exponential power-tower transcendence.
-- **Papers 6, 9, 10, 11, 13, 14, 15, 17** (`LP26f`, `LP26i`, `LP26j`, `LP26k`, `LP26m`, `LP26n`, `LP26o`, `LP26q`) — Algebraic, modular, and Diophantine theorems (`verify_paper*.py` covers all numerical/empirical tables).
+| Module | Topic | Status |
+| :--- | :--- | :--- |
+| `Nicolian/Wave1/UnitCircleGroup.lean` | Localized unit circle $S^1(\mathbb{Z}[1/b]) \simeq \mu_4 \times \mathbb{Z}^{\omega_{1 \bmod 4}(b)}$ & base-10 orbit $((3+4i)/5)^k$ | Norm law & infinite base-10 orbit **proved** in `Wave1Core.lean`; rank dichotomy queued in Wave 1 |
+| `Nicolian/Wave2/MordellPeriod6.lean` | Exact Period-6 decimal-level isomorphism $E_{m/b^k} \cong_{\mathbb{Q}} E_{m b^{(-k) \bmod 6}}$ & $3$-isogeny invariance $E_k \sim E_{-27k}$ | Queued in Wave 2 |
