@@ -203,8 +203,10 @@ theorem primePower_barrier_irreducible : PrimePowerBarrierIrreducibleProp := by
 theorem subUnit_near_unit_top_irreducible : SubUnitNearUnitTopProp := by
   intro b j hb hj
   have hge2 : 2 ≤ b ^ j := by
-    have h1 : b ^ 1 ≤ b ^ j := nat_pow_le_pow_right (by omega) hj
-    simpa using Nat.le_trans hb h1
+    have h1 : b ≤ b ^ j := by
+      have := nat_pow_le_pow_right (by omega : 1 ≤ b) hj
+      simpa using this
+    exact Nat.le_trans hb h1
   refine ⟨by omega, by omega, ?_⟩
   rintro ⟨a, _, hlo, hhi, _, _, _⟩
   omega
@@ -225,7 +227,7 @@ theorem nearUnit_killed_prefix_divisibility : NearUnitKilledPrefixDivisibilityPr
   have h1 : a * c + u * b ^ j + v * b ^ j = b ^ j * b ^ j + u * v := by
     calc
       a * c + u * b ^ j + v * b ^ j
-        = a * c + u * (c + v) + (a + u) * v := by rw [ha, hc]
+        = a * c + u * (c + v) + (a + u) * v := by rw [ha, hc]; ring
       _ = (a + u) * (c + v) + u * v := by ring
       _ = b ^ j * b ^ j + u * v := by rw [ha, hc]
   have h2 : (b ^ j - r) * b ^ j + r * b ^ j = b ^ j * b ^ j := by
@@ -260,7 +262,8 @@ theorem universal_ribbon_mod_congruence : UniversalRibbonCongruenceProp := by
 theorem modResidue_strict_descent : ModResidueStrictDescentProp := by
   intro b n hn
   have hne : n ≠ 0 := by omega
-  simp [modResidue, hne]
+  have hmod : modResidue b n = b ^ n % n := by simp [modResidue, hne]
+  rw [hmod]
   exact Nat.mod_lt (b ^ n) (by omega)
 
 /-- `W2.7` — Shift-sum 1-step prime expulsion for `S_b(n) = n + f_b(n)` (`n ≥ 1`). -/
@@ -272,8 +275,8 @@ theorem shiftSum_expels_coprime_prime : ShiftSumExpelsCoprimePrimeProp := by
   have hqmod : q ∣ b ^ n % n := dvd_of_dvd_add_left hqn hqs'
   have hdiv : n * (b ^ n / n) + b ^ n % n = b ^ n := Nat.div_add_mod (b ^ n) n
   have hqmul : q ∣ n * (b ^ n / n) := by
-    rcases hqn with ⟨k, rfl⟩
-    exact ⟨k * (b ^ n / n), by ring⟩
+    rcases hqn with ⟨k, hk⟩
+    exact ⟨k * (b ^ n / n), by rw [hk]; ring⟩
   have hqpow : q ∣ b ^ n := by
     rcases hqmul with ⟨k1, hk1⟩
     rcases hqmod with ⟨k2, hk2⟩
@@ -300,8 +303,8 @@ theorem shiftSum_preserves_base_valuation : ShiftSumPreservesBaseValProp := by
       exact ⟨k1 * k2, by rw [hk2, hk1]; ring⟩
     have hdiv : n * (b ^ n / n) + b ^ n % n = b ^ n := Nat.div_add_mod (b ^ n) n
     have hpe_mul : p ^ e ∣ n * (b ^ n / n) := by
-      rcases hpen with ⟨k, rfl⟩
-      exact ⟨k * (b ^ n / n), by ring⟩
+      rcases hpen with ⟨k, hk⟩
+      exact ⟨k * (b ^ n / n), by rw [hk]; ring⟩
     have hpe_mod : p ^ e ∣ b ^ n % n := by
       rw [← hdiv] at hpe_bn
       exact dvd_of_dvd_add_left hpe_mul hpe_bn
