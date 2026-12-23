@@ -246,7 +246,7 @@ theorem primeBase_prime_preservation : PrimeBasePrimePreservationProp := by
     rintro ⟨a, c, hpa, hab, hpc, hcb, hac⟩
     have hbk : b ^ k = b ^ (k - 1) * b := by
       conv_lhs => rw [show k = (k - 1) + 1 by omega, Nat.pow_succ]
-    have hpdvd : p ∣ a * c := ⟨b ^ k, hac.symm⟩
+    have hpdvd : p ∣ a * c := ⟨b ^ k, hac⟩
     rcases prime_dvd_mul hp hpdvd with ⟨t, rfl⟩ | ⟨t, rfl⟩
     · have htc : t * c = b ^ k := by
         have h1 : p * (t * c) = p * b ^ k := by
@@ -297,7 +297,7 @@ theorem superUnit_prime_universal : SuperUnitPrimeUniversalProp := by
       simpa using this
     rcases hp.2 b hbdvd with h1 | h2 <;> omega
   · rintro ⟨a, c, hba, hap, hbc, hcp, hac⟩
-    have hpdvd : p ∣ a * c := ⟨b ^ k, hac.symm⟩
+    have hpdvd : p ∣ a * c := ⟨b ^ k, hac⟩
     have hbkpos : 0 < b ^ k := Nat.pow_pos (by omega)
     rcases prime_dvd_mul hp hpdvd with hpa | hpc
     · have := nat_le_of_dvd_pos (Nat.lt_trans hbkpos hba) hpa

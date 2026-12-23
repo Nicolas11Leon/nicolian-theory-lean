@@ -191,7 +191,7 @@ theorem primePower_barrier_irreducible : PrimePowerBarrierIrreducibleProp := by
   refine ⟨hpp_pos, hpp_lt, ?_⟩
   rintro ⟨a, c, hpa, hap, _, _, hac⟩
   have hprod : p ^ p * p ^ (p + 1) = p ^ (p + (p + 1)) := (Nat.pow_add p p (p + 1)).symm
-  have hadvd : a ∣ p ^ (p + (p + 1)) := ⟨c, by rw [← hprod, hac]⟩
+  have hadvd : a ∣ p ^ (p + (p + 1)) := ⟨c, by rw [← hprod, ← hac]⟩
   rcases dvd_prime_pow hp hadvd with ⟨i, _, rfl⟩
   by_cases hi : i ≤ p
   · have hle : p ^ i ≤ p ^ p := nat_pow_le_pow_right (by omega) hi
@@ -328,8 +328,8 @@ theorem gaussian_dark_disk : GaussianDarkDiskProp := by
     conv_lhs => rw [show k = (k - 1) + 1 by omega]
     rfl
   refine ⟨gaussMul z penneyBase, gaussPow penneyBase (k - 1), ?_, ?_, ?_, ?_, ?_⟩
-  · omega
-  · omega
+  · rw [hu_norm]; omega
+  · rw [hu_norm, hnk, h2k]; omega
   · rw [hnk1]; exact hzlt
   · rw [hnk1, hnk, h2k]
     omega
